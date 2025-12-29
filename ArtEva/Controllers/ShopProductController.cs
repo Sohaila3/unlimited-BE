@@ -89,7 +89,7 @@ namespace ArtEva.Controllers
         public async Task<IActionResult> DeleteProduct(int shopId, int productId)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            await _shopProductService.DeleteShopProduct(userId, shopId, productId);
+            await _shopProductService.DeleteShopProduct(productId, userId, shopId);
             return NoContent();
         }
     }

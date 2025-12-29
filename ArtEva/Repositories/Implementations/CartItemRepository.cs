@@ -67,6 +67,8 @@ namespace ArteEva.Repositories.Implementations
         public async Task<CartItem?> GetTrackedItemByCartAndProductAsync(int cartId, int productId)
         {
             return await _context.CartItems
+                .Include(ci => ci.Product)
+                .ThenInclude(p => p.ProductImages)
                 .FirstOrDefaultAsync(item =>
                     item.CartId == cartId &&
                     item.ProductId == productId &&

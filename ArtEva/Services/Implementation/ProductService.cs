@@ -142,8 +142,8 @@ namespace ArtEva.Services
             var productCards = products.Select(p => new ProductCardDto
             {
                 ProductId = p.Id,
-                ProductTitle = p.Title,
-                productPrice = p.Price,
+                Title = p.Title,
+                Price = p.Price,
                 Images = p.ProductImages
                     .OrderBy(i => i.SortOrder)
                     .Select(i => new ProductImageDto
@@ -225,6 +225,7 @@ namespace ArtEva.Services
 
             product.IsPublished = true;
             product.ApprovalStatus = ProductApprovalStatus.Approved;
+            product.Status = ProductStatus.Active;
             
             await _unitOfWork.SaveChangesAsync();
             var approved = new ApprovedProductDto

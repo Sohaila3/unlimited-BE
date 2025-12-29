@@ -31,7 +31,9 @@ namespace ArteEva.Repositories.Implementations
         {
             // Try to find existing active cart
             var cart = await _context.Carts
-                .Include(c => c.CartItems.Where(ci => !ci.IsDeleted && !ci.IsConvertedToOrder))  // ✅ ADDED: Include CartItems
+                .Include(c => c.CartItems.Where(ci => !ci.IsDeleted && !ci.IsConvertedToOrder))
+                    .ThenInclude(ci => ci.Product)
+                    .ThenInclude(p => p.ProductImages)  // ✅ ADDED: Include CartItems
                 .FirstOrDefaultAsync(c => c.UserId == userId && !c.IsDeleted);  // ✅ FIXED: UserId
 
             if (cart == null)
@@ -59,7 +61,9 @@ namespace ArteEva.Repositories.Implementations
         public async Task<Cart?> GetTrackedCartByIdAsync(int cartId)
         {
             return await _context.Carts
-                .Include(c => c.CartItems.Where(ci => !ci.IsDeleted && !ci.IsConvertedToOrder))  // ✅ ADDED
+                .Include(c => c.CartItems.Where(ci => !ci.IsDeleted && !ci.IsConvertedToOrder))
+                    .ThenInclude(ci => ci.Product)
+                    .ThenInclude(p => p.ProductImages)  // ✅ ADDED
                 .FirstOrDefaultAsync(c => c.Id == cartId && !c.IsDeleted);
         }
 
